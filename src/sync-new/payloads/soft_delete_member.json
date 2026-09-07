@@ -1,0 +1,22 @@
+{
+  "request_id": "c71e98ba-20e3-4d62-a5e1-7c98e1fa92b4",
+  "device_id": "tab-asha-west-102",
+  "last_sync_seq": 140,
+  "family_units": [
+    {
+      "family_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+      "members": [
+        {
+          "id": "2c8e7acd-aafc-4a1c-8a4c-9a7ceacc3adc",
+          "operation": "delete",
+          "version": 1,
+          "data": {},
+          "metadata": {
+            "device_updated_at": "2026-09-08T11:00:00.000Z",
+            "last_modified_device": "tab-asha-west-102"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import areaRoutes from "./modules/area/area.routes";
 import memberRoutes from "./modules/members/member.routes";
 import healthRoutes from "./modules/health/health.routes";
 import syncRoutes from "./modules/sync/sync.routes";
+import syncNewRoutes from "./sync-new/sync.routes";
 
 const app = express();
 app.use(cors());
@@ -23,6 +24,7 @@ app.use("/api/families", familyRoutes);
 app.use("/api/members", memberRoutes);
 app.use("/api/health-records", healthRoutes);
 app.use("/api/sync", syncRoutes);
+app.use("/api/sync-new", syncNewRoutes);
 
 
 

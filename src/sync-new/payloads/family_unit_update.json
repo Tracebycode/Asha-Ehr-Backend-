@@ -1,0 +1,63 @@
+{
+  "request_id": "a93b4d21-72f1-468c-9c7d-8153cfb57a12",
+  "device_id": "tab-asha-west-102",
+  "last_sync_seq": 105,
+  "family_units": [
+    {
+      "family_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+      "family": {
+        "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+        "operation": "update",
+        "version": 1,
+        "data": {
+          "head_member_id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+          "landmark": "Opposite Primary School"
+        },
+        "metadata": {
+          "device_updated_at": "2026-09-07T08:30:00.000Z",
+          "last_modified_device": "tab-asha-west-102"
+        }
+      },
+      "members": [
+        {
+          "id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+          "operation": "update",
+          "version": 1,
+          "data": {
+            "phone": "9876500000",
+            "next_visit_date": "2026-10-04"
+          },
+          "metadata": {
+            "device_updated_at": "2026-09-07T08:32:00.000Z",
+            "last_modified_device": "tab-asha-west-102"
+          }
+        }
+      ],
+      "health_records": [
+        {
+          "id": "3d9f8bde-bb0d-4b2d-9b5d-0b8dfbbd5c0e",
+          "operation": "update",
+          "version": 1,
+          "data": {
+            "data_json": {
+              "gestational_age_weeks": 28,
+              "systolic_bp": 120,
+              "diastolic_bp": 80,
+              "weight_kg": 58.0,
+              "hemoglobin_g_dl": 11.5,
+              "iron_folic_acid_tablets_given": 30,
+              "tetanus_toxoid_dose": "TT-2",
+              "fetal_heart_rate_bpm": 140,
+              "high_risk_flag": false,
+              "notes": "Follow-up visit. Advised hospital delivery preparation"
+            }
+          },
+          "metadata": {
+            "device_updated_at": "2026-09-07T08:35:00.000Z",
+            "last_modified_device": "tab-asha-west-102"
+          }
+        }
+      ]
+    }
+  ]
+}

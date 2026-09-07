@@ -1,0 +1,93 @@
+{
+  "request_id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "device_id": "tab-asha-west-102",
+  "last_sync_seq": 0,
+  "family_units": [
+    {
+      "family_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+      "family": {
+        "id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+        "operation": "insert",
+        "version": 1,
+        "data": {
+          "address_line": "House No. 42, North Mohalla",
+          "landmark": "Near Community Banyan Tree"
+        },
+        "metadata": {
+          "device_created_at": "2026-09-06T10:15:30.000Z",
+          "device_updated_at": "2026-09-06T10:15:30.000Z",
+          "last_modified_device": "tab-asha-west-102"
+        }
+      },
+      "members": [
+        {
+          "id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+          "operation": "insert",
+          "version": 1,
+          "data": {
+            "family_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+            "name": "Sunita Sharma",
+            "gender": "female",
+            "relation": "head",
+            "dob": "1994-03-22",
+            "adhar_number": "548912349876",
+            "phone": "9876543210",
+            "next_visit_date": "2026-09-20"
+          },
+          "metadata": {
+            "device_created_at": "2026-09-06T10:18:00.000Z",
+            "device_updated_at": "2026-09-06T10:18:00.000Z",
+            "last_modified_device": "tab-asha-west-102"
+          }
+        },
+        {
+          "id": "2c8e7acd-aafc-4a1c-8a4c-9a7ceacc3adc",
+          "operation": "insert",
+          "version": 1,
+          "data": {
+            "family_id": "9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d",
+            "name": "Rajesh Sharma",
+            "gender": "male",
+            "relation": "spouse",
+            "dob": "1991-08-14",
+            "adhar_number": "548912349877",
+            "phone": "9876543211"
+          },
+          "metadata": {
+            "device_created_at": "2026-09-06T10:20:00.000Z",
+            "device_updated_at": "2026-09-06T10:20:00.000Z",
+            "last_modified_device": "tab-asha-west-102"
+          }
+        }
+      ],
+      "health_records": [
+        {
+          "id": "3d9f8bde-bb0d-4b2d-9b5d-0b8dfbbd5c0e",
+          "operation": "insert",
+          "version": 1,
+          "data": {
+            "member_id": "1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed",
+            "visit_type": "anc",
+            "data_json": {
+              "gestational_age_weeks": 24,
+              "systolic_bp": 118,
+              "diastolic_bp": 78,
+              "weight_kg": 56.5,
+              "hemoglobin_g_dl": 11.2,
+              "iron_folic_acid_tablets_given": 30,
+              "tetanus_toxoid_dose": "TT-2",
+              "fetal_heart_rate_bpm": 142,
+              "high_risk_flag": false,
+              "notes": "Normal progression, advised balanced nutrition"
+            }
+          },
+          "metadata": {
+            "device_created_at": "2026-09-06T10:25:00.000Z",
+            "device_updated_at": "2026-09-06T10:25:00.000Z",
+            "last_modified_device": "tab-asha-west-102"
+          }
+        }
+      ]
+    }
+  ]
+}

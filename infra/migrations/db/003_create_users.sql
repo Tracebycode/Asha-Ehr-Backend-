@@ -26,7 +26,6 @@ CREATE TABLE public.users (
     password_hash TEXT,
 
     -- Workflow & Lifecycle
-    status TEXT NOT NULL DEFAULT 'active',
     is_active BOOLEAN DEFAULT TRUE,
 
     -- Approval Chain
@@ -63,10 +62,9 @@ CREATE TABLE public.users (
         CHECK (gender IN ('male', 'female', 'other')),
 
     CONSTRAINT users_role_check
-        CHECK (role IN ('phc_admin', 'doctor', 'anm', 'asha')),
+        CHECK (role IN ('phc_admin', 'doctor', 'anm', 'asha'))
 
-    CONSTRAINT users_status_check
-        CHECK (status IN ('active', 'disabled'))
+
 );
 
 -- =========================================
