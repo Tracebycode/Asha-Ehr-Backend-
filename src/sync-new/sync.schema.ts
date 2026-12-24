@@ -9,8 +9,7 @@ export const DeviceMetadataSchema = z.object({
 export const SyncOperationSchema = z.enum(["insert", "update", "delete"]);
 
 export const FamilyDataSchema = z.object({
-  head_member_id: z.string().uuid().nullable().optional(),
-  address_line: z.string().nullable().optional(),
+   address_line: z.string().nullable().optional(),
   landmark: z.string().nullable().optional(),
 }).partial();
 
