@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import AppError from "./Apperror";
 import { userdecoded } from "../modules/users/users.types";
@@ -15,7 +16,7 @@ export const generateRefreshToken = (payload: any) => {
     const token = jwt.sign(
         payload,
         refreshTokenSecret,
-        { expiresIn: "7d" }
+        { expiresIn: "30d", jwtid: crypto.randomUUID() }
     );
     return token;
 };
@@ -30,7 +31,7 @@ export const generateAccessToken = (payload: any) => {
     const token = jwt.sign(
         payload,
         accessTokenSecret,
-        { expiresIn: "15m" }
+        { expiresIn: "30m" }
     );
     return token;
 };
