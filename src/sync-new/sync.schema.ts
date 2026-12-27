@@ -78,3 +78,19 @@ export const SyncRequestSchema = z.object({
 });
 
 export type ValidatedSyncRequestBody = z.infer<typeof SyncRequestSchema>;
+
+export const SyncPullQuerySchema = z.object({
+  last_sync_seq: z.coerce
+    .number()
+    .int("last_sync_seq must be an integer")
+    .nonnegative("last_sync_seq must be non-negative integer")
+    .default(0),
+  limit: z.coerce
+    .number()
+    .int("limit must be an integer")
+    .positive("limit must be a positive integer")
+    .max(1000, "limit must not exceed 1000")
+    .default(200),
+});
+
+export type ValidatedSyncPullQuery = z.infer<typeof SyncPullQuerySchema>;

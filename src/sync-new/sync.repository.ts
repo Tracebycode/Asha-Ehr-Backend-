@@ -701,3 +701,117 @@ export const pullAllDeltas = async (
     new_sync_seq,
   };
 };
+
+// ─── Area-Scoped Delta Pull ──────────────────────────────────────────────────
+
+const toSyncSeqNumber = (row: Record<string, unknown>): number => {
+  return typeof row.sync_seq === "number"
+    ? row.sync_seq
+    : Number(row.sync_seq ?? 0);
+};
+
+export const pullAreaDeltas = async (
+  areaId: string,
+  lastSyncSeq: number,
+  limit: number,
+  client: PoolClient
+): Promise<{
+  changes: DeltaChanges;
+  new_sync_seq: number;
+  server_sync_seq?: number;
+  has_more: boolean;
+}> => {
+  const fetchLimit = limit + 1;
+
+  const [familiesRes, membersRes, healthRes, seqRes] = await Promise.all([
+    client.query(
+      `SELECT * FROM families
+       WHERE area_id = $1 AND sync_seq > $2
+       ORDER BY sync_seq ASC
+       LIMIT $3`,
+      [areaId, lastSyncSeq, fetchLimit]
+    ),
+    client.query(
+      `SELECT fm.* FROM family_members fm
+       JOIN families f ON fm.family_id = f.id
+       WHERE f.area_id = $1 AND fm.sync_seq > $2
+       ORDER BY fm.sync_seq ASC
+       LIMIT $3`,
+      [areaId, lastSyncSeq, fetchLimit]
+    ),
+    client.query(
+      `SELECT * FROM health_records
+       WHERE area_id = $1 AND sync_seq > $2
+       ORDER BY sync_seq ASC
+       LIMIT $3`,
+      [areaId, lastSyncSeq, fetchLimit]
+    ),
+    client
+      .query(
+        `SELECT CASE WHEN is_called THEN last_value ELSE 0 END AS server_sync_seq
+         FROM global_sync_seq`
+      )
+      .catch(() => ({ rows: [] })),
+  ]);
+
+  type TaggedRow = {
+    table: "families" | "family_members" | "health_records";
+    seq: number;
+    row: Record<string, unknown>;
+  };
+
+  const combined: TaggedRow[] = [
+    ...familiesRes.rows.map((row) => ({
+      table: "families" as const,
+      seq: toSyncSeqNumber(row),
+      row,
+    })),
+    ...membersRes.rows.map((row) => ({
+      table: "family_members" as const,
+      seq: toSyncSeqNumber(row),
+      row,
+    })),
+    ...healthRes.rows.map((row) => ({
+      table: "health_records" as const,
+      seq: toSyncSeqNumber(row),
+      row,
+    })),
+  ].sort((a, b) => a.seq - b.seq);
+
+  const has_more = combined.length > limit;
+  const page = has_more ? combined.slice(0, limit) : combined;
+
+  const families: Record<string, unknown>[] = [];
+  const family_members: Record<string, unknown>[] = [];
+  const health_records: Record<string, unknown>[] = [];
+
+  for (const item of page) {
+    if (item.table === "families") {
+      families.push(item.row);
+    } else if (item.table === "family_members") {
+      family_members.push(item.row);
+    } else {
+      health_records.push(item.row);
+    }
+  }
+
+  const new_sync_seq =
+    page.length > 0 ? page[page.length - 1].seq : lastSyncSeq;
+
+  const rawServerSeq = seqRes.rows[0]?.server_sync_seq;
+  const server_sync_seq =
+    rawServerSeq !== undefined && rawServerSeq !== null
+      ? Number(rawServerSeq)
+      : undefined;
+
+  return {
+    changes: {
+      families,
+      family_members,
+      health_records,
+    },
+    new_sync_seq,
+    ...(server_sync_seq !== undefined ? { server_sync_seq } : {}),
+    has_more,
+  };
+};

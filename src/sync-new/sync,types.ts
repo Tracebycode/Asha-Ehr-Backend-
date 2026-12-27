@@ -96,6 +96,18 @@ export interface SyncResponse {
   new_sync_seq: number;
 }
 
+export interface SyncPullQuery {
+  last_sync_seq: number;
+  limit: number;
+}
+
+export interface SyncPullResponse {
+  changes: DeltaChanges;
+  new_sync_seq: number;
+  server_sync_seq?: number;
+  has_more: boolean;
+}
+
 // ─── Server Context & Auth Mapping ───────────────────────────────────────────
 
 export interface AshaContext {

@@ -3,6 +3,8 @@ import { userjwtType } from "../types/userjwt";
 import {
   SyncRequestBody,
   SyncResponse,
+  SyncPullQuery,
+  SyncPullResponse,
   AppliedEntry,
   ConflictEntry,
   AshaContext,
@@ -21,6 +23,7 @@ import {
   updateHealthRecordSync,
   deleteHealthRecordSync,
   pullAllDeltas,
+  pullAreaDeltas,
 } from "./sync.repository";
 
 export const processSyncNewService = async (
@@ -175,6 +178,25 @@ export const processSyncNewService = async (
   } catch (error) {
     await client.query("ROLLBACK");
     throw error;
+  } finally {
+    client.release();
+  }
+};
+
+export const pullSyncService = async (
+  query: SyncPullQuery,
+  user: userjwtType
+): Promise<SyncPullResponse> => {
+  const ashaRecord = await fetchAshaData(user.userid);
+  const client = await pool.connect();
+
+  try {
+    return await pullAreaDeltas(
+      ashaRecord.area_id,
+      query.last_sync_seq,
+      query.limit,
+      client
+    );
   } finally {
     client.release();
   }
